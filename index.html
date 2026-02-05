@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Proposal 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+      font-family: Arial, sans-serif;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+    .box {
+      background: rgba(255,255,255,0.15);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      z-index: 2;
+      position: relative;
+    }
+    h1 { font-size: 2.3rem; }
+    p { font-size: 1.2rem; }
+
+    button {
+      margin: 15px;
+      padding: 12px 28px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      position: relative;
+    }
+    .yes {
+      background: #ff2f5b;
+      color: white;
+    }
+    .no {
+      background: white;
+      color: #ff2f5b;
+      position: absolute;
+    }
+
+    .love {
+      text-align: center;
+      color: white;
+      margin-top: 30vh;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="box" id="content">
+  <h1>नमस्ते ❤️</h1>
+  <p>
+    तिमी मेरो जीवनमा आएपछि,<br>
+    हरेक दिन अझै सुन्दर बनेको छ।
+  </p>
+  <p>
+    यो Valentine’s Day मा<br>
+    म तिमीलाई एउटा कुरा सोध्न चाहन्छु…
+  </p>
+  <h2>के तिमी मेरो Valentine बन्छौ? 💘</h2>
+
+  <button class="yes" onclick="yesClick()">हो 😍</button>
+  <button class="no" id="noBtn">होइन 🙈</button>
+</div>
+
+<!-- Nepali Love Music -->
+<audio id="loveMusic">
+  <source src="https://www.mboxdrive.com/Nepali%20Romantic%20Instrumental.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  /* 🔐 Password Protection */
+  const password = prompt("Password लेख्नुहोस् ❤️");
+  if (password !== "Aaditya") {
+    document.body.innerHTML = "<h1>Access Denied ❌</h1>";
+  }
+
+  /* 😈 NO button vagni */
+  const noBtn = document.getElementById("noBtn");
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  /* ❤️ YES action */
+  function yesClick() {
+    document.body.innerHTML = `
+      <div class="love">
+        <h1>यायyy! 💖🎉</h1>
+        <p>तिमीले मेरो मुटु जित्यौ।</p>
+        <p>अब हरेक Valentine तिम्रो नाममा 💫</p>
+      </div>
+    `;
+
+    const music = document.getElementById("loveMusic");
+    music.loop = true;
+    music.play();
+
+    for (let i = 0; i < 40; i++) {
+      createHeart();
+    }
+  }
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.style.position = "fixed";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "-10px";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    heart.style.animation = "fall 4s linear";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+  }
+</script>
+
+</body>
+</html>
